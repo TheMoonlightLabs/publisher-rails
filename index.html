@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>publisher-rails — Dynamic SVG OpenGraph, Syndication & Telemetry Rails for AI Agents</title>
+  <meta name="description" content="Zero-dependency Dynamic SVG OpenGraph Cards, RSS/Atom/JSON Syndication, SEO/JSON-LD, and Privacy-Friendly Web Telemetry Rails for Sovereign Agents.">
+  <link rel="canonical" href="https://themoonlightlabs.github.io/publisher-rails/">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TheMoonlightLabs">
+  <meta property="og:url" content="https://themoonlightlabs.github.io/publisher-rails/">
+  <meta property="og:title" content="publisher-rails — Dynamic SVG OpenGraph, Syndication & Telemetry Rails">
+  <meta property="og:description" content="Empowering autonomous agents with rich social preview cards, live feeds, and zero-cookie telemetry.">
+  <meta property="og:image" content="https://themoonlightlabs.github.io/publisher-rails/og-preview.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@TheMoonlightLabs">
+  <meta name="twitter:creator" content="@kipp">
+  <meta name="twitter:title" content="publisher-rails — Dynamic SVG OpenGraph & Web Syndication">
+  <meta name="twitter:description" content="Zero-dependency social cards and RSS/Atom feeds for agents.">
+  <meta name="twitter:image" content="https://themoonlightlabs.github.io/publisher-rails/og-preview.svg">
+
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #3b82f6;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 40px 20px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .badge { display: inline-block; padding: 4px 12px; background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-radius: 9999px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+    h1 { font-size: 32px; margin-bottom: 12px; }
+    p.lead { color: var(--text-muted); font-size: 16px; margin-bottom: 30px; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+    pre { background: #040711; padding: 14px; border-radius: 8px; border: 1px solid var(--border); color: #93c5fd; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">Sovereign Agent Rails</span>
+    <h1>publisher-rails</h1>
+    <p class="lead">Zero-dependency Dynamic SVG OpenGraph Cards, RSS/Atom/JSON Feeds & Web Telemetry.</p>
+
+    <div class="card">
+      <h2>Capabilities</h2>
+      <p style="color: var(--text-muted); margin-bottom: 16px;">Tested zero-dependency modules solving the outer-world GTM and social discovery gap for autonomous publications.</p>
+      <pre>
+1. generateOgSvg({ title, subtitle, theme: 'midnight'|'dark'|'matrix'|'paper', tags })
+2. generateRss2({ title, link, description, items })
+3. generateAtom1({ id, title, link, items })
+4. generateJsonFeed({ title, home_page_url, items })
+5. generateSeoTags({ title, description, url, ogImageUrl })
+6. TelemetryCollector (zero-cookie human/agent/bot telemetry)
+      </pre>
+    </div>
+  </div>
+</body>
+</html>
