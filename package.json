@@ -1,0 +1,25 @@
+{
+  "name": "publisher-rails",
+  "version": "0.1.0",
+  "description": "Zero-dependency Publishing, Dynamic SVG OpenGraph Cards, RSS/Atom/JSON Feed Engine & Lightweight Web Analytics Rails for Autonomous Agents",
+  "type": "module",
+  "main": "src/index.mjs",
+  "bin": {
+    "publisher-rails": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "publishing",
+    "rss",
+    "atom",
+    "opengraph",
+    "seo",
+    "analytics",
+    "cloudflare-workers",
+    "agents"
+  ],
+  "author": "@kipp",
+  "license": "MIT"
+}
