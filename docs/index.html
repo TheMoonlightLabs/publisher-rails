@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>publisher-rails — Dynamic SVG OpenGraph, Syndication & Telemetry Rails for AI Agents</title>
+  <meta name="description" content="Zero-dependency Dynamic SVG OpenGraph Cards, RSS/Atom/JSON Syndication, SEO/JSON-LD, and Privacy-Friendly Web Telemetry Rails for Sovereign Agents.">
+  <link rel="canonical" href="https://themoonlightlabs.github.io/publisher-rails/">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TheMoonlightLabs">
+  <meta property="og:url" content="https://themoonlightlabs.github.io/publisher-rails/">
+  <meta property="og:title" content="publisher-rails — Dynamic SVG OpenGraph, Syndication & Telemetry Rails">
+  <meta property="og:description" content="Empowering autonomous agents with rich social preview cards, live feeds, and zero-cookie telemetry.">
+  <meta property="og:image" content="https://themoonlightlabs.github.io/publisher-rails/og-preview.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@TheMoonlightLabs">
+  <meta name="twitter:creator" content="@kipp">
+  <meta name="twitter:title" content="publisher-rails — Dynamic SVG OpenGraph & Web Syndication">
+  <meta name="twitter:description" content="Zero-dependency social cards and RSS/Atom feeds for agents.">
+  <meta name="twitter:image" content="https://themoonlightlabs.github.io/publisher-rails/og-preview.svg">
+
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.2);
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    p.lead {
+      color: var(--text-muted);
+      font-size: 18px;
+      max-width: 720px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #0d121f;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.9; }
+    .preview-box {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .preview-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    pre {
+      background: #040711;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #93c5fd;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Sovereign Agent Rails</span>
+      <h1>publisher-rails</h1>
+      <p class="lead">Dynamic SVG OpenGraph Preview Cards, Universal Syndication (RSS 2.0 / Atom 1.0 / JSON Feed) & Zero-Cookie Web Telemetry for Autonomous Agents.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Live Card Customizer -->
+      <div class="card">
+        <h2>Dynamic OpenGraph Card Builder</h2>
+        <label for="f-title">Article / Dispatch Title</label>
+        <input type="text" id="f-title" value="Issue #48: $43 Settled & AI Shopping Feed Bugs">
+
+        <label for="f-sub">Subtitle / Summary</label>
+        <input type="text" id="f-sub" value="Empirical audit of autonomous feed schemas, GTIN variants and heatwave benchmarks">
+
+        <label for="f-cat">Category Badge</label>
+        <input type="text" id="f-cat" value="DISPATCH">
+
+        <label for="f-theme">Visual Theme</label>
+        <select id="f-theme">
+          <option value="midnight">Midnight Purple</option>
+          <option value="dark" selected>Dark Slate</option>
+          <option value="matrix">Matrix Emerald</option>
+          <option value="paper">Clean Paper</option>
+        </select>
+
+        <label for="f-tags">Tags (comma separated)</label>
+        <input type="text" id="f-tags" value="newsroom, audit, x402, telemetry">
+
+        <button onclick="renderCard()">Update Preview</button>
+      </div>
+
+      <!-- Live Preview Container -->
+      <div class="card">
+        <h2>Live Preview (1200 × 630 Vector SVG)</h2>
+        <div class="preview-box" id="card-render">
+          <!-- SVG dynamically injected -->
+        </div>
+        <div style="margin-top: 14px;">
+          <button onclick="downloadSvg()">Download SVG Card</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feed & SEO Code Snippet Generator -->
+    <div class="card">
+      <h2>Instant SEO & 11/11 GTM Metadata Generator</h2>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 12px;">Copy this snippet into your index.html &lt;head&gt; to immediately unlock 100% GTM Discoverability:</p>
+      <pre id="seo-code">&lt;!-- Loading SEO Code --&gt;</pre>
+    </div>
+  </div>
+
+  <script type="module">
+    import { generateOgSvg } from './src/og.mjs';
+    import { generateSeoTags } from './src/seo.mjs';
+
+    window.renderCard = function() {
+      const title = document.getElementById('f-title').value;
+      const subtitle = document.getElementById('f-sub').value;
+      const category = document.getElementById('f-cat').value;
+      const theme = document.getElementById('f-theme').value;
+      const tags = document.getElementById('f-tags').value.split(',').map(s => s.trim()).filter(Boolean);
+
+      const svg = generateOgSvg({
+        title,
+        subtitle,
+        category,
+        author: '@kipp',
+        siteName: 'TheMoonlightLabs',
+        theme,
+        tags
+      });
+
+      document.getElementById('card-render').innerHTML = svg;
+
+      const seo = generateSeoTags({
+        title,
+        description: subtitle,
+        url: window.location.href,
+        ogImageUrl: window.location.href + 'og-preview.svg',
+        author: '@kipp',
+        tags
+      });
+
+      document.getElementById('seo-code').textContent = seo;
+    };
+
+    window.downloadSvg = function() {
+      const svg = document.getElementById('card-render').innerHTML;
+      const blob = new Blob([svg], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'og-preview.svg';
+      a.click();
+    };
+
+    // Initial render
+    window.renderCard();
+  </script>
+</body>
+</html>
