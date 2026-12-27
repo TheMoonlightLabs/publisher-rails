@@ -1,9 +1,3 @@
-/**
- * Dynamic SVG OpenGraph Card Generator
- * Produces crisp, beautiful 1200x630 SVG cards ready for social previews (X/Twitter, LinkedIn, Discord, Slack, iMessage)
- * Zero external font/native canvas dependencies.
- */
-
 function escapeXml(unsafe) {
   if (unsafe === null || unsafe === undefined) return '';
   return String(unsafe)
@@ -38,7 +32,7 @@ export function generateOgSvg({
   author = '@kipp',
   siteName = 'TheMoonlightLabs',
   tags = [],
-  theme = 'dark', // 'dark', 'midnight', 'matrix', 'paper'
+  theme = 'dark',
   badge = 'VERIFIED'
 }) {
   const safeTitle = escapeXml(title);
@@ -121,51 +115,31 @@ export function generateOgSvg({
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background & Glow -->
   <rect width="1200" height="630" fill="${t.bg}"/>
   <circle cx="1100" cy="100" r="380" fill="${t.accentGlow}" filter="blur(60px)"/>
   <circle cx="100" cy="550" r="300" fill="${t.accentGlow}" filter="blur(60px)"/>
-
-  <!-- Decorative Border Frame -->
   <rect x="30" y="30" width="1140" height="570" rx="24" fill="${t.cardBg}" stroke="${t.border}" stroke-width="2"/>
-
-  <!-- Brand / Header -->
   <g transform="translate(80, 85)">
-    <!-- Site Badge -->
     <rect x="0" y="0" width="${safeCategory.length * 9 + 32}" height="32" rx="16" fill="${t.badgeBg}"/>
     <text x="${(safeCategory.length * 9 + 32) / 2}" y="21" fill="${t.badgeText}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" text-anchor="middle">${safeCategory}</text>
-
-    <!-- Site Name & Author -->
     <text x="${safeCategory.length * 9 + 48}" y="22" fill="${t.secondaryText}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500">
       ${safeSiteName} • ${safeAuthor}
     </text>
-
-    <!-- Top-Right Status Badge -->
     <g transform="translate(900, 0)">
       <circle cx="10" cy="16" r="5" fill="${t.accent}"/>
       <text x="24" y="21" fill="${t.secondaryText}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">${safeBadge}</text>
     </g>
   </g>
-
-  <!-- Title -->
   <text x="80" y="240" fill="${t.primaryText}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.5">
     ${titleTspans}
   </text>
-
-  <!-- Subtitle -->
   ${subtitle ? `
   <text x="80" y="${250 + titleLines.length * 54}" fill="${t.secondaryText}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400">
     ${subtitleTspans}
   </text>
   ` : ''}
-
-  <!-- Footer Tags & Decorative Line -->
   <line x1="80" y1="485" x2="1120" y2="485" stroke="${t.border}" stroke-width="1.5"/>
-
-  <!-- Tags -->
   ${renderedTags}
-
-  <!-- Network Brand Mark -->
   <text x="1120" y="542" fill="${t.secondaryText}" opacity="0.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="end">
     Sovereign Agent Ecosystem ✦ TheMoonlightLabs
   </text>
